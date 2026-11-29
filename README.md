@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🗳️ Digital Voting System
+# 🗳️ Campus Voting System
 
 **A secure, role-based online voting platform built with Java Servlets, JSP, Apache Tomcat 10, and MySQL.**
 
