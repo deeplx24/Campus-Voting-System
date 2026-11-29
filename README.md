@@ -106,8 +106,8 @@ This creates `voting_db` and seeds default test accounts:
 
 ### 3. Build & Run
 ```bash
-chmod +x antigravity_run.sh
-./antigravity_run.sh
+chmod +x project_run.sh
+./project_run.sh
 ```
 Open **`http://localhost:8080/DigitalVotingSystem`** in your browser.
 
