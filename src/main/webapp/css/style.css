@@ -1,0 +1,318 @@
+:root {
+    --primary-color: #003366;
+    /* Classic Navy Blue (Lighter than #002147, Darker than #1a56db) */
+    /* Amity Navy Blue */
+    --primary-hover: #004080;
+    --accent-color: #fdb913;
+    /* Amity Gold/Yellow */
+    --bg-color: #ffffff;
+    --card-bg: #ffffff;
+    --text-color: #003366;
+    /* Using Navy Blue for text */
+    --text-muted: #475569;
+    --border-color: #fdb913;
+    /* Yellow borders */
+    --shadow: 0 4px 6px -1px rgba(0, 51, 102, 0.1), 0 2px 4px -1px rgba(0, 51, 102, 0.06);
+}
+
+body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.main-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+    border-bottom: 4px solid var(--accent-color);
+    padding-bottom: 1rem;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.2rem;
+    color: var(--primary-color);
+    text-transform: uppercase;
+    font-weight: 800;
+}
+
+h2 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero-section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    margin-bottom: 4rem;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s;
+    width: 100%;
+    max-width: 350px;
+    background: white;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: var(--accent-color);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+    font-size: 1rem;
+    margin-top: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 33, 71, 0.2);
+}
+
+/* Specific to Homepage Slider */
+.slider-container {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    /* Premium Amity Theme: Yellow Background */
+    background: var(--accent-color);
+    /* #fdb913 */
+    border-radius: 16px;
+    box-shadow: 0 10px 25px -5px rgba(253, 185, 19, 0.4);
+    margin-bottom: 3rem;
+    height: 320px;
+    /* Slightly taller for better spacing */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-color);
+    /* Blue text */
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    text-align: center;
+    padding: 3rem;
+    box-sizing: border-box;
+    animation: fadeEffect 1s;
+}
+
+.slide.active {
+    display: block;
+}
+
+@keyframes fadeEffect {
+    from {
+        opacity: 0.4;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-content h3 {
+    font-size: 2.5rem;
+    margin: 0 0 1rem 0;
+    color: var(--primary-color);
+    /* Blue for visibility on Yellow */
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.slide-content p {
+    font-size: 1.1rem;
+    color: #475569;
+    /* Slightly softer blue/gray for description */
+    max-width: 600px;
+    margin: 0 auto 1.5rem auto;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+/* Enhancing the vote count text inside slider */
+.slide-vote-count {
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary-color);
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 0.5rem 2rem;
+    border-radius: 50px;
+    border: 2px solid var(--primary-color);
+}
+
+/* Event Grid */
+.events-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.event-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border-color);
+    text-align: center;
+    cursor: pointer;
+}
+
+.event-card h3 {
+    margin-top: 0;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 400px;
+    position: relative;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+}
+
+input {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 1rem;
+}
+
+.close-btn {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+}
+
+/* Admin Dashboard Fixes */
+.dashboard-container {
+    background: white;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+}
+
+th,
+td {
+    padding: 0.75rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #f1f5f9;
+}
+
+/* Inline Form Layout for Admin Dashboard */
+.inline-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: flex-end;
+    /* Aligns inputs and button at the bottom */
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    background: #f8fafc;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}
+
+.form-group {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0 !important;
+    /* Override default input margin */
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 1rem;
+    margin: 0;
+    /* Clear default margin */
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 33, 71, 0.1);
+}
+
+.inline-form button {
+    margin: 0 !important;
+    /* Override default button margin */
+    height: 48px;
+    /* Match input height roughly */
+    flex: 0 0 auto;
+}
