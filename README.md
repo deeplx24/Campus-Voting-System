@@ -56,7 +56,7 @@ Defined in [`schema.sql`](./schema.sql):
 ```text
 CampusVotingSystem/
 ├── Dockerfile                  # Container build for Tomcat 10 + JDK 17
-├── project_run.sh          # Automated local Tomcat 10 setup, build, and run script
+├── project_run.sh              # Automated local Tomcat 10 setup, build, and run script
 ├── build.sh                    # Compiles Java sources and packages DigitalVotingSystem.war
 ├── schema.sql                  # MySQL schema and seed data
 └── src/main/
